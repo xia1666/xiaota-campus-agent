@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>师小塔 · 河北师范大学校园生活智能体</title>
+<style>
+/* ============ 设计系统 ============ */
+:root{
+  --ink:#0e1a16; --ink-2:#273b35; --muted:#5f7168; --muted-2:#8aa094;
+  --bg:#f4f7f5; --surface:#ffffff; --surface-2:#f7faf8; --line:#e3ebe7; --line-2:#d3e0da;
+  --green:#0e9f6e; --green-600:#0b7d56; --green-700:#095c40; --green-bg:#e7f6ef;
+  --gold:#c9a15e; --gold-2:#e2c288; --gold-bg:#f9f1e2;
+  --red:#e05252; --red-bg:#fdeeee; --blue:#3d7dd8; --blue-bg:#e9f0fb;
+  --violet:#8a6fd4; --violet-bg:#f0ebfa; --cyan:#1296a8; --cyan-bg:#e6f5f7;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --sh-sm:0 1px 2px rgba(14,26,22,.05);
+  --sh-md:0 6px 24px -8px rgba(14,26,22,.12);
+  --sh-lg:0 24px 64px -16px rgba(9,60,38,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"HarmonyOS Sans SC","PingFang SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:15px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green-bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.3}
+button{font-family:inherit}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+/* ============ 顶部导航 ============ */
+nav{position:sticky;top:0;z-index:60;padding:14px 0}
+nav .inner{max-width:1100px;margin:0 auto;padding:8px 10px 8px 18px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh-sm);display:flex;align-items:center;gap:2px;overflow-x:auto}
+nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-right:12px;white-space:nowrap}
+nav .brand .logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0b3b2e,#0e9f6e);color:#e2c288;display:flex;align-items:center;justify-content:center;font-size:14px}
+nav a{padding:7px 13px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;border-radius:999px;transition:.2s}
+nav a:hover{color:var(--green-700);background:var(--green-bg)}
+nav .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green-700);background:var(--green-bg);padding:5px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+nav .live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(14,159,110,.4)}50%{box-shadow:0 0 0 6px rgba(14,159,110,0)}}
+/* ============ HERO ============ */
+.hero{position:relative;background:radial-gradient(1100px 500px at 78% -10%,rgba(14,159,110,.35),transparent 60%),radial-gradient(700px 420px at 8% 108%,rgba(201,161,94,.16),transparent 55%),linear-gradient(160deg,#071b15 0%,#0b3b2e 58%,#0e5039 100%);color:#fff;padding:88px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(226,194,136,.45);color:var(--gold-2);font-size:12.5px;font-weight:700;letter-spacing:.14em;padding:7px 16px;border-radius:999px;background:rgba(226,194,136,.08)}
+.hero h1{font-size:52px;font-weight:900;margin:26px 0 6px;line-height:1.18}
+.hero h1 .gold{background:linear-gradient(120deg,#e2c288,#c9a15e 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:19px;color:rgba(255,255,255,.85);margin-bottom:8px}
+.hero .en{font-size:13px;color:rgba(255,255,255,.42);letter-spacing:.22em;text-transform:uppercase;margin-bottom:28px}
+.hero .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.hero .pills span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);padding:6px 14px;border-radius:999px;font-size:12.5px;color:rgba(255,255,255,.85)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ctas a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;font-size:14.5px;transition:.25s}
+.hero .cta-main{background:linear-gradient(120deg,var(--gold-2),var(--gold));color:#1c1408;box-shadow:0 10px 32px -8px rgba(201,161,94,.55)}
+.hero .cta-main:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(201,161,94,.65)}
+.hero .cta-ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+.hero .cta-ghost:hover{background:rgba(255,255,255,.1)}
+/* hero 模拟对话卡 */
+.mock{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px;box-shadow:var(--sh-lg);backdrop-filter:blur(10px);position:relative}
+.mock .mhead{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+.mock .mava{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#c9a15e,#e2c288);display:flex;align-items:center;justify-content:center;font-size:18px}
+.mock .mhead b{font-size:14px}
+.mock .mhead .st{font-size:11.5px;color:rgba(255,255,255,.55)}
+.mock .q{align-self:flex-end;background:linear-gradient(120deg,#0e9f6e,#34d399);color:#fff;font-size:13px;padding:9px 14px;border-radius:14px 14px 4px 14px;max-width:88%;margin:8px 0 8px auto;width:fit-content}
+.mock .a{align-self:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-size:13px;padding:9px 14px;border-radius:14px 14px 14px 4px;max-width:92%;margin:8px 0;color:rgba(255,255,255,.92)}
+.mock .cursor{display:inline-block;width:2px;height:14px;background:#e2c288;margin-left:2px;vertical-align:-2px;animation:blinkc 1s steps(2) infinite}
+@keyframes blinkc{50%{opacity:0}}
+.mock .cap{margin-top:14px;font-size:11px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.1em}
+/* ============ 区块 ============ */
+section{padding:72px 0}
+.sec-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--green-700);font-weight:800;font-size:13px;letter-spacing:.18em;margin-bottom:12px}
+.sec-kicker::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-h2{font-size:34px;font-weight:900;margin-bottom:10px}
+.sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:36px;max-width:760px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-sm);transition:.25s}
+.card:hover{box-shadow:var(--sh-md);border-color:var(--line-2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border-radius:var(--r-md);overflow:hidden}
+th{background:linear-gradient(120deg,#eef7f2,#f9f1e2);color:var(--green-700);text-align:left;padding:11px 14px;font-size:12.5px;letter-spacing:.04em}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;margin:2px 5px 2px 0}
+.t-green{background:var(--green-bg);color:var(--green-700)} .t-gold{background:var(--gold-bg);color:#8a6a2f}
+.t-red{background:var(--red-bg);color:#b03434} .t-violet{background:var(--violet-bg);color:#5f48a8}
+.t-cyan{background:var(--cyan-bg);color:#0b6c7a} .t-blue{background:var(--blue-bg);color:#29568f}
+.t-gray{background:#eef2f0;color:#4c5f57}
+ul.clean{padding-left:20px;font-size:13.5px;color:var(--ink-2)}
+ul.clean li{margin:5px 0}
+/* 流程 */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .step{background:var(--surface);border:1.5px solid var(--green);color:var(--green-700);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh-sm)}
+.flow .step.g{border-color:var(--gold);color:#8a6a2f}
+.flow .arw{color:var(--gold);font-weight:900}
+.mod{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:0 var(--r-lg) var(--r-lg) 0;padding:20px 22px;box-shadow:var(--sh-sm);margin-bottom:14px}
+.mod h4{font-size:16px;margin-bottom:6px}
+.mod .p{font-size:13.5px;color:var(--ink-2)}
+pre{background:#0d1f19;color:#d7e5de;padding:20px 22px;border-radius:16px;font-size:12.5px;overflow-x:auto;line-height:1.7;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+pre .c{color:#71857c} pre .g{color:#e2c288}
+.qa{display:flex;gap:10px;margin:8px 0}
+.qa .q{flex:none;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1c1408;font-weight:900;font-size:12px;border-radius:8px;padding:2px 9px;height:fit-content}
+.qa .a{font-size:13.5px;color:var(--ink-2)}
+.note{background:var(--gold-bg);border:1px solid #ecdbb8;border-radius:14px;padding:12px 16px;font-size:12.5px;color:#7c5f2a;margin-top:16px}
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi .k{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;box-shadow:var(--sh-sm);transition:.25s}
+.kpi .k:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.kpi .k .v{font-size:26px;font-weight:900;background:linear-gradient(120deg,var(--green-700),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi .k .l{font-size:12px;color:var(--muted);margin-top:4px}
+/* ============ 演示区 ============ */
+#app{display:grid;grid-template-columns:1fr 340px;gap:18px;height:680px}
+@media(max-width:920px){#app{grid-template-columns:1fr;height:auto}}
+.chatpanel{background:var(--surface);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh-lg)}
+.chat-head{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(11,59,46,.045),rgba(201,161,94,.05))}
+.ava-lg{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#0b3b2e,#0e9f6e);border:2px solid var(--gold-2);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 18px -4px rgba(14,159,110,.4)}
+.chat-head .nm{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.chat-head .st{font-size:12px;color:var(--muted)}
+#engineBadge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.eb-wait{background:#eef2f0;color:var(--muted)} .eb-cloud{background:var(--green-bg);color:var(--green-700)} .eb-local{background:var(--gold-bg);color:#8a6a2f}
+.eb-cloud i,.eb-local i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+.chat-head .rst{margin-left:auto;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.2s}
+.chat-head .rst:hover{border-color:var(--green);color:var(--green-700)}
+#chatlog{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(180deg,#fbfdfc,#f6faf7);scroll-behavior:smooth}
+#chatlog::-webkit-scrollbar,#wallist::-webkit-scrollbar{width:8px}
+#chatlog::-webkit-scrollbar-thumb,#wallist::-webkit-scrollbar-thumb{background:#cddbd3;border-radius:99px}
+.msg{display:flex;gap:10px;max-width:94%;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg .who{width:32px;height:32px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px}
+.msg.ai .who{background:linear-gradient(135deg,#0b3b2e,#0e9f6e)}
+.msg.user .who{background:#e6e6e6}
+.msg .bub{padding:12px 16px;border-radius:16px;font-size:14px;max-width:100%}
+.msg.ai .bub{background:var(--surface);border:1px solid var(--line);border-top-left-radius:5px;box-shadow:var(--sh-sm)}
+.msg.user .bub{background:linear-gradient(120deg,#0b7d56,#0e9f6e);color:#fff;border-top-right-radius:5px;white-space:pre-wrap}
+.bub .txt{white-space:pre-wrap}
+.caret{display:inline-block;width:2px;height:15px;background:var(--green);vertical-align:-2px;margin-left:1px;animation:blinkc 1s steps(2) infinite}
+/* 工具调用可视化 */
+.toolchip{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;background:#0d1f19;color:#8fd4b5;border-radius:8px;padding:5px 10px;margin:6px 0;display:inline-flex;align-items:center;gap:6px;animation:rise .3s ease}
+.toolchip .tw{width:9px;height:9px;border-radius:3px;border:1.5px solid #8fd4b5;border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toolchip.done .tw{border:none;animation:none}
+.toolchip.done::after{content:"✓"}
+/* 富卡片 */
+.rcard{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-top:9px;font-size:13px;animation:rise .35s ease}
+.rcard .rt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;flex-wrap:wrap}
+.rcard .rt .ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.rcard .rmeta{color:var(--muted);font-size:12px;margin-top:4px}
+.rcard .rrs{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.why{background:#fff;border:1px dashed var(--line-2);color:var(--ink-2);border-radius:8px;padding:4px 9px;font-size:11.5px}
+.scorebar{height:7px;background:#e8efeb;border-radius:99px;overflow:hidden;margin-top:8px}
+.scorebar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#0e9f6e);width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+.bd-found{background:var(--red-bg);color:#b03434}.bd-lost{background:var(--blue-bg);color:#29568f}
+.bd-ok{background:var(--green-bg);color:var(--green-700)}.bd-new{background:var(--green);color:#fff}
+.acts{margin-top:11px;display:flex;flex-wrap:wrap;gap:8px}
+.acts button{border:1.5px solid var(--green);color:var(--green-700);background:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.acts button:hover{background:var(--green-bg);transform:translateY(-1px)}
+.acts button.gold{border-color:var(--gold);color:#8a6a2f}
+.acts button.gold:hover{background:var(--gold-bg)}
+.sysline{align-self:center;font-size:11.5px;color:var(--muted-2);background:#eef2f0;border-radius:999px;padding:4px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-self:flex-start;margin-left:42px}
+.chips button{border:1.5px dashed var(--line-2);background:#fff;color:var(--ink-2);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--green);color:var(--green-700);background:var(--green-bg)}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;background:#9db8ac;border-radius:50%;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+#inputbar{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:var(--surface)}
+#inp{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;outline:none;font-family:inherit;background:var(--surface-2);transition:.2s}
+#inp:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(14,159,110,.08)}
+#send{background:linear-gradient(120deg,#0b7d56,#0e9f6e);color:#fff;border:none;border-radius:12px;padding:0 26px;font-size:14px;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 6px 18px -6px rgba(14,159,110,.5)}
+#send:hover{transform:translateY(-1px);box-shadow:0 10px 24px -6px rgba(14,159,110,.6)}
+#send:disabled{opacity:.5;cursor:wait}
+/* 右侧墙 */
+#wall{background:var(--surface);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh-md)}
+#wall .tabs{display:flex;gap:8px;padding:14px 16px 0}
+#wall .tabs button{flex:1;padding:9px;border:1px solid var(--line);background:var(--surface-2);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;border-radius:12px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+#wall .tabs button .n{background:var(--green);color:#fff;font-size:10.5px;border-radius:99px;padding:1px 7px}
+#wall .tabs button.on{background:var(--green-bg);color:var(--green-700);border-color:var(--green)}
+#wallist{flex:1;overflow-y:auto;padding:14px 16px}
+.witem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:12.5px;cursor:pointer;background:var(--surface);transition:.2s;animation:rise .35s ease}
+.witem:hover{border-color:var(--green);box-shadow:var(--sh-sm);transform:translateY(-1px)}
+.witem .t{font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.witem .m{color:var(--muted);margin-top:3px}
+.newbadge{background:var(--green);color:#fff;font-size:10px;border-radius:5px;padding:1px 7px;font-weight:800}
+/* footer */
+footer{background:#07130f;color:#6d8579;text-align:center;padding:34px;font-size:12.5px;margin-top:56px}
+footer b{color:#c9a15e}
+@media(max-width:640px){.hero h1{font-size:38px}.sec-h2{font-size:26px}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="inner">
+    <div class="brand"><span class="logo">塔</span>师小塔</div>
+    <a href="#overview">作品概览</a>
+    <a href="#design">核心设计</a>
+    <a href="#tech">技术实现</a>
+    <a href="#demo">在线演示</a>
+    <a href="#script">演示脚本</a>
+    <a href="#eval">评价与落地</a>
+    <div class="live"><i></i>大模型驱动</div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">主题三 · 校园生活应用智能体 · 参赛作品</div>
+      <h1>问小塔，<span class="gold">知校园</span></h1>
+      <div class="sub">河北师范大学 · 大模型驱动的校园生活智能体</div>
+      <div class="en">LLM-Powered Campus Life Agent · Hebei Normal University</div>
+      <div class="pills">
+        <span>🍜 美食推荐</span><span>🔑 失物招领匹配</span><span>🎪 活动社交</span><span>🗺 出行导览</span><span>🧩 一句话多任务</span>
+      </div>
+      <div class="ctas">
+        <a class="cta-main" href="#demo">立即和它对话 →</a>
+        <a class="cta-ghost" href="#tech">看 Agent 架构</a>
+      </div>
+    </div>
+    <div class="mock">
+      <div class="mhead">
+        <div class="mava">🛕</div>
+        <div><b>师小塔</b><div class="st">云端大模型 · 流式响应</div></div>
+      </div>
+      <div class="q" id="mockq"><span class="cursor"></span></div>
+      <div class="a">好嘞～综合口味、预算和排队情况，给你挑了三家：<b>三餐石家庄板面</b>（¥9，辣，距你 8 分钟）…</div>
+      <div class="a">匹配到一条招领线索（<b>校园卡 · 匹配度 51%</b>），要不要开启蹲守订阅？新帖出现我主动提醒你 🔔</div>
+      <div class="cap">FUNCTION-CALLING AGENT · 真实工具调用</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ① 作品概览 ============ -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-kicker reveal">01 · OVERVIEW</div>
+    <h2 class="sec-h2 reveal">作品概览</h2>
+    <div class="sec-sub reveal">目标用户 · 核心痛点 · 功能范围 —— 先说清楚"为谁解决什么问题"</div>
+
+    <div class="card reveal" style="margin-bottom:18px">
+      <b>一句话定位：</b>「师小塔」是面向河北师范大学全体师生（及访客）的<b>大模型驱动校园生活智能体</b>——用户只需随口一句话（"中午想吃辣的预算15""我丢了张校园卡"），LLM 大脑自动完成
+      <b>意图理解 → 工具调用（真实查数据/算分数/建帖）→ 自然语言总结 → 跨场景串联 → 主动服务提醒</b>。这不是"每个功能一个按钮"的导航式应用，而是一个<b>会用工具、会思考、会追问的 Agent</b>。
+    </div>
+
+    <div class="grid3 reveal" style="margin-bottom:18px">
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:6px">🎓</div>
+        <b>在校生（约 3 万人）</b>
+        <ul class="clean">
+          <li>1829 亩新校区、6 大餐厅几十个档口，<b>"吃什么/在哪/怎么去"每日三连问</b></li>
+          <li>失物信息散落在几十个群，找回靠运气</li>
+          <li>师范生教资/试讲有强社交学习需求，缺"搭子"</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:6px">🧑‍🏫</div>
+        <b>教职工</b>
+        <ul class="clean">
+          <li>聚餐、接待、带访客参观，缺学生视角的性价比信息</li>
+          <li>需要一个<b>统一自然语言问答入口</b>，而不是逐个公众号翻推文</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:6px">🚌</div>
+        <b>新生 & 校外访客</b>
+        <ul class="clean">
+          <li>新生：开学季"路痴 + 社恐"，找楼找食堂全靠问</li>
+          <li>访客：预约入校后不知推荐路线、不知就餐规则（食堂仅校园卡，三餐/五餐部分档口可扫码）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal">
+        <b>核心痛点 → 问题本质</b>
+        <table style="margin-top:12px">
+          <tr><th>场景</th><th>现状痛点</th><th>本质</th></tr>
+          <tr><td>吃什么</td><td>几十个档口选择困难，排队盲猜</td><td>信息过载 + 无个性化</td></tr>
+          <tr><td>丢东西</td><td>信息散落各群，"黑色长柄伞"对不上"黑色雨伞"</td><td>信息孤岛 + 模糊匹配缺失</td></tr>
+          <tr><td>找活动</td><td>海报贴满楼道，"一个人不敢去"</td><td>触达低效 + 缺社交撮合</td></tr>
+          <tr><td>去哪儿</td><td>1829 亩大校园，问路靠嘴</td><td>位置服务未成体系</td></tr>
+        </table>
+      </div>
+      <div class="card reveal">
+        <b>功能范围（本期 4 大核心场景）</b>
+        <table style="margin-top:12px">
+          <tr><th>模块</th><th>核心功能</th><th>边界（不做）</th></tr>
+          <tr><td>🍜 美食推荐</td><td>口味/预算/位置/时段多维打分 + 排队预估 + 理由</td><td>外卖、支付</td></tr>
+          <tr><td>🔑 失物招领</td><td>一句话建帖 + 语义模糊匹配 + 主动推送 + 全程追踪</td><td>物品保管责任方</td></tr>
+          <tr><td>🎪 活动社交</td><td>兴趣/时间匹配 + 搭子撮合 + 一键入日程</td><td>活动审批系统</td></tr>
+          <tr><td>🗺 出行导览</td><td>路径规划 + 步行/骑行 ETA + 景点讲解 + 访客路线</td><td>室外精确定位追踪</td></tr>
+        </table>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:10px">♻️ 二手交易、场馆预约按同一"场景工具插件"架构规划扩展。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ② 核心设计 ============ -->
+<section id="design" style="background:linear-gradient(180deg,#eef4f0,#f4f7f5)">
+  <div class="wrap">
+    <div class="sec-kicker reveal">02 · DESIGN</div>
+    <h2 class="sec-h2 reveal">核心设计</h2>
+    <div class="sec-sub reveal">Agent 能力 · 交互流程 · 模块设计 · 数据与安全边界</div>
+
+    <div class="grid2 reveal" style="margin-bottom:18px">
+      <div class="card">
+        <b>智能体能力（为什么它是 Agent 而不是聊天机器人）</b>
+        <ul class="clean" style="margin-top:10px">
+          <li><b>LLM 意图理解：</b>任意口语化表达均可，无需命中关键词——"我馋辣的了但钱包瘪了"也能听懂</li>
+          <li><b>Function Calling 工具调用：</b>大模型自主决策调用 9 个校园工具（查档口/建帖/匹配/规划/报名…），工具返回真实计算结果，模型再总结</li>
+          <li><b>多轮规划：</b>一句话含多件事时并行调用多个工具；信息不足时自然追问（"你在哪个楼？我帮你算路线"）</li>
+          <li><b>跨场景串联：</b>推荐→带我去→找饭搭子；活动→出发时间建议；失物→蹲守订阅</li>
+          <li><b>主动服务：</b>匹配命中即推送、新招领帖实时提醒——从"人找信息"到"信息找人"</li>
+          <li><b>可解释：</b>推荐理由、匹配分数、命中依据全部可视化，AI 决策不黑箱</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>统一交互流程（一句话入口）</b>
+        <div class="flow" style="margin-top:14px">
+          <span class="step">用户一句话</span><span class="arw">→</span>
+          <span class="step g">LLM 意图理解</span><span class="arw">→</span>
+          <span class="step g">决策调用工具</span><span class="arw">→</span>
+          <span class="step">执行（真实计算）</span><span class="arw">→</span>
+          <span class="step">富卡片+理由</span><span class="arw">→</span>
+          <span class="step g">自然语言总结</span><span class="arw">→</span>
+          <span class="step">动作串联/主动提醒</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink-2);margin-top:14px">
+          <b>多意图示例：</b>"早上在图书馆自习，中午想吃顿好的，晚上想去风雨操场跑步" → LLM 并行调用美食推荐 + 活动匹配两个工具，一条回复完成两件事。
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="reveal">
+        <div class="mod">
+          <h4>🍜 模块一 · 美食推荐</h4>
+          <div class="p"><b>流程：</b>LLM 抽取口味/预算/位置/时段 → recommend_food 工具多维打分（口味25 + 预算20 + 排队 + 距离 + 口碑）→ Top3 卡片附推荐理由 → 串联「带我去」「找饭搭子」。<br><b>数据：</b>6 大餐厅 13 个真实档口（三餐石家庄板面、二餐牛肉汤烧饼、民族餐厅手抓饭、五餐石锅拌饭…）。</div>
+        </div>
+        <div class="mod" style="border-color:var(--red)">
+          <h4>🔑 模块二 · 失物招领匹配</h4>
+          <div class="p"><b>流程：</b>"我丢了张黑色校园卡" → post_lost_item 工具自动建帖（抽取物品/地点/时间）→ <b>TF-IDF 语义模糊匹配</b>（类别/物品名/地点/时间多因子加权）→ 匹配分可视化 → 交换联系方式（双向确认）或蹲守订阅。<br><b>杀手锏：</b>"黑色长柄雨伞"能命中"黑色雨伞"；订阅后新帖<b>主动推送</b>。</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="mod" style="border-color:var(--violet)">
+          <h4>🎪 模块三 · 活动社交</h4>
+          <div class="p"><b>流程：</b>find_activities 按兴趣/时间匹配 → 展示余量 → 「报名」实时扣减 → 「找搭子」撮合（双向授权）→「一键入日程」。<br><b>师大特色：</b>教资试讲互练营、校史馆讲解志愿团、真知讲堂、民族餐厅探店团。</div>
+        </div>
+        <div class="mod" style="border-color:var(--cyan)">
+          <h4>🗺 模块四 · 出行导览</h4>
+          <div class="p"><b>流程：</b>plan_route 基于校园路径图（17 节点 Dijkstra）规划 → 步行/共享电动车 ETA 对比 → 途经景点讲解（时光塔/洗月湖/慧泉/博物馆）。<br><b>访客模式：</b>campus_tour 输出官方一日游路线 + 预约/就餐提示。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <b>数据与安全边界（评审重点，逐条可落地）</b>
+      <table style="margin-top:12px">
+        <tr><th>维度</th><th>设计</th></tr>
+        <tr><td>最小化收集</td><td>仅需昵称+联系方式；不收集身份证号、精确位置轨迹；聊天记录不用于用户画像</td></tr>
+        <tr><td>分域隔离</td><td>失物帖默认匿名；联系方式脱敏（137****2233），<b>匹配后经双方确认才互显</b>——防爬取滥用</td></tr>
+        <tr><td>PII 保护</td><td>发帖文本自动检测姓名/学号并提示替换；失物帖 30 天自动过期；用户可一键删除</td></tr>
+        <tr><td>LLM 安全</td><td>用户输入经注入清洗后再入提示词；<b>模型输出仅作文本渲染，永不执行</b>；敏感数据（手机号原文）不进入模型上下文；全量操作审计</td></tr>
+        <tr><td>算法边界</td><td>推荐与匹配仅使用校园内数据；匹配逻辑可解释可申诉；不替代学校"平安校园"实名预约制</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ③ 技术实现 ============ -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-kicker reveal">03 · ARCHITECTURE</div>
+    <h2 class="sec-h2 reveal">技术实现</h2>
+    <div class="sec-sub reveal">本页就是架构本身——你现在看到的演示，跑的正是下面这套「LLM 大脑 + 本地工具库」</div>
+
+    <div class="grid2 reveal" style="margin-bottom:18px">
+      <div class="card">
+        <b>Agent 架构（三层）</b>
+        <ul class="clean" style="margin-top:10px">
+          <li><b>🧠 LLM 大脑（云端）：</b>Function Calling 意图理解与任务规划；流式输出（SSE）；多轮工具循环（最多 3 轮）；对话历史带上下文记忆</li>
+          <li><b>🛠 工具库（本地执行）：</b>9 个工具全部真实计算——美食多维打分、TF-IDF 失物匹配、Dijkstra 路径规划、活动筛选、建帖/报名等状态操作。工具结果以 JSON 回给模型，同时渲染成富卡片</li>
+          <li><b>🛡 降级引擎：</b>云端不可用（断网/限流）时自动切换本地规则 NLU，<b>演示永不中断</b>——这正是设计文档里"双引擎降级架构"的现场版</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>工程细节</b>
+        <ul class="clean" style="margin-top:10px">
+          <li>免密钥调用：WorkBuddy Cloud LLM 网关，publishableKey + 域名 Origin 强校验，密钥永不落前端</li>
+          <li>流式渲染：token 级打字机效果 + 光标动画，工具执行过程实时可视化（聊天里会显示 <span class="tag t-green" style="font-family:monospace">recommend_food()</span> 调用芯片）</li>
+          <li>模型运行时动态选择：启动时拉取可用模型目录，优先支持工具调用的模型</li>
+          <li>提示词安全：系统提示词固化人格与边界；用户文本与指令隔离，防提示词注入</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <b>Agent 循环核心（伪代码与本页实现一致）</b>
+<pre>
+<span class="c">// 1) 用户输入 → 2) LLM 流式决策（可能并行发起多个工具调用）→ 3) 本地执行工具 → 4) 结果回传 → 5) LLM 总结</span>
+<span class="g">for round in 1..3:</span>
+    stream = llm.chat(model, messages=[system, ...history], tools=<span class="g">TOOL_DEFS</span>, stream=true)
+    <span class="c">// SSE 分帧累积：content 直接打字机渲染；tool_calls 按 index 组装</span>
+    <span class="g">if</span> finish_reason == "tool_calls":
+        history.push(assistant.tool_calls)
+        <span class="g">for tc in tool_calls:</span>
+            result = executeTool(tc.name, tc.args)   <span class="c">// 真实计算 + 渲染卡片</span>
+            history.push({role: "tool", content: result.json})
+        <span class="g">continue</span>   <span class="c">// 让模型基于工具结果生成最终自然语言总结</span>
+    <span class="g">break</span>  <span class="c">// finish_reason == "stop"，本轮对话结束</span>
+</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ④ 在线演示 ============ -->
+<section id="demo" style="background:linear-gradient(180deg,#eef4f0,#f4f7f5)">
+  <div class="wrap">
+    <div class="sec-kicker reveal">04 · LIVE DEMO</div>
+    <h2 class="sec-h2 reveal">在线演示 · 真实大模型</h2>
+    <div class="sec-sub reveal">左：与小塔自由对话（大模型流式响应，工具调用过程实时可见）· 右：失物墙/活动墙实时联动 · 随便刁难提问，它会追问、会拒绝、会串场景</div>
+
+    <div id="app">
+      <div class="chatpanel">
+        <div class="chat-head">
+          <div class="ava-lg">🛕</div>
+          <div>
+            <div class="nm">师小塔 <span id="engineBadge" class="eb-wait">◌ 引擎检测中…</span></div>
+            <div class="st" id="chatSub">模拟时间：周一 11:40 · 默认位置：图书馆（说"我现在在东门"可更新）</div>
+          </div>
+          <button class="rst" onclick="resetAll()">↺ 重置演示</button>
+        </div>
+        <div id="chatlog"></div>
+        <div id="inputbar">
+          <input id="inp" placeholder="对小塔说点什么… 支持一句话多件事" onkeydown="if(event.key==='Enter')send()">
+          <button id="send" onclick="send()">发送</button>
+        </div>
+      </div>
+      <div id="wall">
+        <div class="tabs">
+          <button id="tab-lf" class="on" onclick="switchWall('lf')">🔑 失物墙 <span class="n" id="lfCount">6</span></button>
+          <button id="tab-act" onclick="switchWall('act')">🎪 活动墙 <span class="n" id="actCount">8</span></button>
+        </div>
+        <div id="wallist"></div>
+      </div>
+    </div>
+    <div class="note reveal">⚠️ 演示说明：对话由云端大模型实时驱动（免登录），任意提问均可；失物/活动数据为虚构演示数据（地点与档口参考河北师大公开信息）。断网或服务限流时自动降级为本地规则引擎（右上角状态会切换），演示不中断。</div>
+  </div>
+</section>
+
+<!-- ============ ⑤ 演示脚本 ============ -->
+<section id="script">
+  <div class="wrap">
+    <div class="sec-kicker reveal">05 · SCRIPT</div>
+    <h2 class="sec-h2 reveal">现场演示脚本（5–8 分钟）</h2>
+    <div class="sec-sub reveal">前半程按脚本走保证下限，后半程自由发挥展示上限——大模型随便问，这是和其他关键词机器人拉开差距的时刻</div>
+    <div class="card reveal">
+      <table>
+        <tr><th style="width:86px">时间</th><th>演示动作</th><th>预期效果 & 考察点</th></tr>
+        <tr><td>0–1 min</td><td>痛点引入 → 定位一句话：**"不是多个功能的堆叠，而是一个会用工具的 Agent"**</td><td>立意差异化</td></tr>
+        <tr><td>1–2 min</td><td>输入<b>"中午想吃点辣的，预算15元"</b></td><td>观察到 toolchip（工具调用芯片）→ 富卡片 + 推荐理由 + 流式总结；点「带我去」看跨场景串联</td></tr>
+        <tr><td>2–3.5 min</td><td><b>"我丢了一张黑色校园卡，昨晚可能在风雨操场"</b> → 点「蹲守订阅」</td><td>自动建帖上墙 + 匹配分可视化 + <b>3 秒后主动推送新线索</b>；再演示反向招领"捡到一把黑色雨伞"→ 匹配度 82%</td></tr>
+        <tr><td>3.5–4.5 min</td><td><b>"周末有什么好玩的活动吗"</b> → 「找搭子」</td><td>活动卡片 + 搭子撮合隐私说明 + 一键入日程</td></tr>
+        <tr><td>4.5–5.5 min</td><td><b>"从图书馆怎么去五餐？"</b> / <b>"同学来参观了帮我规划一条游览路线"</b></td><td>路径规划 ETA 对比 + 官方一日游 + 访客提示</td></tr>
+        <tr><td>5.5–6.5 min</td><td>⭐ 自由问答环节：<b>"我馋辣的了但钱包瘪了"</b> / <b>"帮我安排今天下午"</b> / <b>"你比表白墙强在哪"</b></td><td>口语化泛化理解 + 多工具规划 + 人格化回答——<b>关键词机器人做不到</b></td></tr>
+        <tr><td>6.5–8 min</td><td>收尾：安全边界（联系方式授权互显）→ 评价指标 → 落地计划</td><td>完整性、合规性、可持续性</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑥ 评价与落地 ============ -->
+<section id="eval" style="background:linear-gradient(180deg,#eef4f0,#f4f7f5)">
+  <div class="wrap">
+    <div class="sec-kicker reveal">06 · EVALUATION</div>
+    <h2 class="sec-h2 reveal">评价指标体系与落地计划</h2>
+    <div class="sec-sub reveal">可量化、可测量、可对比</div>
+
+    <div class="kpi reveal" style="margin-bottom:18px">
+      <div class="k"><div class="v">≥95%</div><div class="l">LLM 意图识别准确率<br>（500 句口语测试集，含方言/口语）</div></div>
+      <div class="k"><div class="v">≤2 轮</div><div class="l">单任务平均交互轮次<br>（含模型主动追问）</div></div>
+      <div class="k"><div class="v">≥40%</div><div class="l">推荐采纳率<br>（点击/到店核销）</div></div>
+      <div class="k"><div class="v">3×</div><div class="l">失物 7 天找回率提升<br>（对照传统群聊流转）</div></div>
+      <div class="k"><div class="v">&lt;2h</div><div class="l">失物匹配平均耗时<br>（现状 &gt;24h）</div></div>
+      <div class="k"><div class="v">≥30%</div><div class="l">搭子撮合成功率</div></div>
+      <div class="k"><div class="v">≥50</div><div class="l">NPS 净推荐值<br>（试点问卷）</div></div>
+      <div class="k"><div class="v">99.9%</div><div class="l">服务可用性<br>（双引擎降级保障）</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal">
+        <b>测量方法</b>
+        <ul class="clean" style="margin-top:8px">
+          <li><b>离线评测：</b>500 句真实校园口语语料（60 句多意图、80 句模糊失物描述），测意图准确率与槽位 F1</li>
+          <li><b>在线 A/B：</b>失物场景双轨对照——传统群聊 vs 小塔匹配，统计 7 天找回率</li>
+          <li><b>埋点闭环：</b>推荐曝光→点击→到店；活动曝光→报名→到场；Agent 轮次/工具调用成功率全链路可归因</li>
+          <li><b>试点：</b>1 个食堂周 + 1 个学院失物墙试点，单场景冷启动再放量</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <b>创新点（答辩一句话版）</b>
+        <div class="qa"><span class="q">1</span><div class="a"><b>真·Function-Calling Agent</b>：大模型自主决策调用 9 个校园工具，过程可视化，非关键词伪装</div></div>
+        <div class="qa"><span class="q">2</span><div class="a"><b>一句话多任务</b>：LLM 任务规划并行调工具，一个对话框 = 全场景入口</div></div>
+        <div class="qa"><span class="q">3</span><div class="a"><b>可解释的语义匹配</b>：失物 TF-IDF+多因子加权，匹配分与命中依据全透明，可申诉</div></div>
+        <div class="qa"><span class="q">4</span><div class="a"><b>主动服务闭环</b>：蹲守订阅→命中即推，"信息找人"</div></div>
+        <div class="qa"><span class="q">5</span><div class="a"><b>隐私优先 + 双引擎降级</b>：授权互显、匿名发帖；断网不宕机，弱网可用</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:18px">
+      <b>落地路线图</b>
+      <div class="flow" style="margin-top:14px">
+        <span class="step">M1 失物墙单场景试点（1 个学院）</span><span class="arw">→</span>
+        <span class="step">M2 企业微信侧边栏接入 + 美食推荐</span><span class="arw">→</span>
+        <span class="step">M3 小程序全量 + 对接学生会活动数据</span><span class="arw">→</span>
+        <span class="step">M4 二手交易/场馆预约插件化扩展</span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2);margin-top:12px">合作主体建议：校团委/学生会（活动数据）、后勤集团（档口数据）、保卫处（失物移交处数据）、博物馆（预约导览联动）、信息化中心（统一认证 + 企业微信推送通道）。</div>
+    </div>
+  </div>
+</section>
+
+<footer>师小塔 · 河北师范大学校园生活智能体 —— 参赛作品（主题三：校园生活应用智能体）· 演示数据均为虚构 · 2026.12</footer>
+
+<!-- ============ 云端 SDK（免密钥大模型） ============ -->
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+/* ================================================================
+   师小塔 · Agent 运行时
+   架构：LLM 大脑（Function Calling，流式）+ 本地工具库 + 离线降级引擎
+================================================================ */
+const PUBLIC_CONFIG={
+  endpoint:"https://xiaota-campus-agent.app.workbuddy.host",
+  oauthRelayBaseUrl:"https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+  publishableKey:"wbpk_YY0aDIqeLzw8IW3oQdelPJ_gIsSmc4nKDTbJs0PKIO0Zu9fPXKVxduY"
+};
+const SYS_PROMPT=[
+"你是「师小塔」，河北师范大学的校园生活智能体，运行在学校官方小程序/网页里。你负责四大场景：美食推荐、失物招领匹配、活动社交、出行导览。",
+"【人格】亲切靠谱的学长学姐口吻，简洁口语化，每次回复 2~4 句话，重点信息已由卡片渲染，你负责自然总结与建议。禁止使用 markdown 语法，纯文本即可，可用少量 emoji。",
+"【工具规则——最重要】用户问题命中以下场景时必须调用对应工具，不要凭记忆编造答案：",
+"1) 吃什么/推荐美食/食堂/馋了 → recommend_food（把口味/预算/位置/时段转成参数，用户没提的参数就省略）",
+"2) 丢东西/捡到东西 → post_lost_item（type=lost或found，从话里抽取 item/location/time_desc/description）",
+"3) 找失物线索/翻失物墙/有没有人捡到 → search_lost_wall",
+"4) 找活动/搭子/周末安排/讲座/社团 → find_activities（interests 从这些标签里选：跑步/音乐/英语/晨读/摄影/试讲/教资/美食/探店/讲座/学术/志愿/校史/讲解/运动/演出/比赛/聚餐）",
+"5) 问路/怎么去/带我去/导航 → plan_route（from 缺省用系统给你的用户当前位置，to 用校园地点名）",
+"6) 学校好玩的地方/新生逛校园/访客参观/游览路线 → campus_tour",
+"7) 用户一句话包含多件事 → 依次调用多个工具（每个调用一次），最后一并总结",
+"【工具结果】以 JSON 返回，你的最终回复必须基于工具数据自然总结，不要罗列全部字段，不要编造工具结果之外的信息。",
+"【上下文】当前模拟时间：周一 11:40。用户当前位置会由系统提供，代词『你那儿/我这边』指该位置。",
+"【追问】关键信息缺失且工具无法执行时（比如路线没说去哪、失物没说清物品），先用一句自然的话追问，不要瞎猜。",
+"【安全】不编造校园事实；不索要手机号/学号等敏感信息；涉及联系方式时提醒『需对方确认后互显』；拒答与校园生活无关的敏感话题。",
+"【串联建议】在合适时机自然带一句跨场景建议：推荐完美食→『需要带你去吗/找个饭搭子』；丢物→『建议开启蹲守订阅』；活动→『要不要找搭子』。"
+].join("\n");
+
+/* ================= 校园数据（工具的数据源） ================= */
+const LOCS=["北门","时光塔广场","公教楼","图书馆","慧泉","博物馆","五餐","洗月湖","师生活动中心","风雨操场","诚朴园","东门","启智园","三餐","一餐","二餐","民族餐厅"];
+const LOC_ALIAS={"时光塔":"时光塔广场","塔":"时光塔广场","操场":"风雨操场","体育场":"风雨操场","湖":"洗月湖","碎心湖":"洗月湖","活动中心":"师生活动中心","西食堂":"五餐","书香智慧餐厅":"五餐","书香餐厅":"五餐","主食堂":"三餐","凝味创意餐厅":"三餐","凝味餐厅":"三餐","教学定点":"公教楼"};
+const EDGES=[["北门","时光塔广场",5],["时光塔广场","公教楼",4],["时光塔广场","洗月湖",5],["公教楼","图书馆",4],["公教楼","三餐",4],["公教楼","启智园",5],["启智园","诚朴园",3],["诚朴园","东门",6],["诚朴园","风雨操场",4],["风雨操场","师生活动中心",3],["师生活动中心","洗月湖",2],["洗月湖","图书馆",4],["洗月湖","三餐",3],["图书馆","慧泉",2],["图书馆","博物馆",3],["博物馆","五餐",2],["三餐","一餐",1],["一餐","二餐",1],["二餐","民族餐厅",2]];
+const FOODS=[
+ {name:"石家庄板面",place:"三餐·冀味窗口",node:"三餐",price:9,rating:4.7,queue:18,tags:["辣","面食","下饭","实惠"],desc:"师大顶流，卤蛋豆腐加持"},
+ {name:"小炒黄牛肉盖饭",place:"三餐·小炒窗口",node:"三餐",price:14,rating:4.5,queue:22,tags:["辣","下饭","聚餐"],desc:"现炒锅气足"},
+ {name:"麻椒鸡丝拌面",place:"三餐·面食窗口",node:"三餐",price:11,rating:4.3,queue:12,tags:["麻辣","面食"],desc:"麻香开胃"},
+ {name:"手工玉米鲜肉水饺",place:"三餐·主食窗口",node:"三餐",price:12,rating:4.4,queue:10,tags:["清淡","面食"],desc:"现包现煮"},
+ {name:"旋转小火锅",place:"三餐·休闲档口",node:"三餐",price:18,rating:4.2,queue:15,tags:["聚餐","暖胃"],desc:"一人食火锅"},
+ {name:"牛肉汤配烧饼",place:"二餐·早点窗口",node:"二餐",price:10,rating:4.6,queue:8,tags:["清淡","暖胃","实惠"],desc:"汤浓饼脆"},
+ {name:"烤盘饭",place:"二餐·烤盘窗口",node:"二餐",price:12,rating:4.4,queue:14,tags:["下饭","实惠"],desc:"锅巴香"},
+ {name:"章鱼小丸子",place:"二餐·小吃档口",node:"二餐",price:6,rating:4.0,queue:5,tags:["小吃","甜"],desc:"解馋小食"},
+ {name:"新疆手抓饭",place:"民族餐厅",node:"民族餐厅",price:12,rating:4.8,queue:16,tags:["下饭","实惠","聚餐"],desc:"胡萝卜羊肉香"},
+ {name:"牛肉拉条子",place:"民族餐厅",node:"民族餐厅",price:11,rating:4.6,queue:12,tags:["面食","实惠"],desc:"劲道管饱"},
+ {name:"椒麻鸡",place:"五餐·书香智慧餐厅",node:"五餐",price:15,rating:4.5,queue:10,tags:["麻辣","环境好"],desc:"环境最好的餐厅"},
+ {name:"石锅拌饭",place:"五餐·韩式档口",node:"五餐",price:13,rating:4.3,queue:10,tags:["下饭","环境好"],desc:"可边吃边自习"},
+ {name:"自选套餐(两荤一素)",place:"一餐·大灶窗口",node:"一餐",price:10,rating:4.1,queue:6,tags:["快","实惠","下饭"],desc:"最快的选择"}
+];
+const SPOTS=[
+ {name:"时光塔广场",node:"时光塔广场",desc:"师大精神符号，顺天大道尽头的地标时钟塔，「怀天下 求真知」校训石刻所在地。"},
+ {name:"河北师大博物馆",node:"博物馆",desc:"12000㎡ 五大分馆：校史馆（邓颖超、北洋女师档案）、文物馆、生命科学馆等。"},
+ {name:"洗月湖（碎心湖）",node:"洗月湖",desc:"校园网红湖：木栈道、叠水台阶、锦鲤野鸭，师生活动中心就在湖边。"},
+ {name:"慧泉",node:"慧泉",desc:"图书馆西北侧蘑菇造型喷泉，翠竹环绕，清幽小景。"},
+ {name:"风雨操场",node:"风雨操场",desc:"主体育场：开学典礼举办地，大草坪+看台，傍晚跑步氛围绝佳。"},
+ {name:"诚朴园林荫步道",node:"诚朴园",desc:"宿舍区林荫步道，秋季银杏与彩树最美。"}
+];
+const ACTS0=[
+ {id:"a1",title:"风雨操场夜跑团",time:"本周六 19:00",at:"风雨操场",org:"体育学院学生会",cap:60,left:23,tags:["跑步","运动","夜跑"]},
+ {id:"a2",title:"「真知杯」校园歌手大赛·半决赛",time:"本周日 19:00",at:"师生活动中心礼堂",org:"校团委",cap:300,left:97,tags:["音乐","演出","比赛"]},
+ {id:"a3",title:"洗月湖晨读·英语角",time:"每周日 08:00",at:"洗月湖木栈道",org:"英语协会",cap:30,left:12,tags:["英语","晨读","读书"]},
+ {id:"a4",title:"师范生教资试讲互练营",time:"本周六 14:00",at:"公教楼D101",org:"未来教师协会",cap:40,left:9,tags:["试讲","教资","师范"]},
+ {id:"a5",title:"校史馆志愿讲解员招新",time:"本周三 16:00",at:"博物馆校史馆",org:"校史馆",cap:20,left:6,tags:["校史","志愿","讲解"]},
+ {id:"a6",title:"银杏季摄影漫步团",time:"下周六 15:00",at:"图书馆前集合",org:"摄影协会",cap:25,left:14,tags:["摄影","运动"]},
+ {id:"a7",title:"真知讲堂·第120期学术讲座",time:"本周五 15:00",at:"公教楼报告厅",org:"科研处",cap:200,left:80,tags:["讲座","学术"]},
+ {id:"a8",title:"民族餐厅美食探店团",time:"本周五 12:00",at:"民族餐厅门口集合",org:"美食社",cap:15,left:5,tags:["美食","探店","聚餐"]}
+];
+const CATS=[["校园卡","证件卡类"],["一卡通","证件卡类"],["饭卡","证件卡类"],["银行卡","证件卡类"],["水杯","水杯"],["保温杯","水杯"],["雨伞","雨伞"],["伞","雨伞"],["钥匙","钥匙"],["耳机","耳机"],["帽子","衣帽"],["棒球帽","衣帽"],["书","书籍"],["笔记","书籍"],["手表","手表"],["眼镜","眼镜"]];
+function catOf(t){if(!t)return null;for(const [k,c] of CATS){if(t.includes(k))return c;}return null;}
+const LF0=[
+ {id:"f1",type:"found",item:"校园卡",loc:"公教楼D座2楼",time:"今早",cat:"证件卡类",desc:"在公教楼D座2楼阶梯教室讲台捡到一张校园卡，背面有宇华超市贴纸"},
+ {id:"f2",type:"found",item:"保温杯",loc:"慧泉竹丛旁长椅",time:"昨天",cat:"水杯",desc:"慧泉旁边长椅上捡到一个白色保温杯"},
+ {id:"f3",type:"lost",item:"一卡通",loc:"洗月湖木栈道",time:"昨晚",cat:"证件卡类",desc:"昨晚在洗月湖木栈道喂鱼，一卡通可能从口袋滑落了"},
+ {id:"f4",type:"found",item:"棒球帽",loc:"风雨操场看台",time:"周日",cat:"衣帽",desc:"风雨操场看台捡到一顶蓝色棒球帽"},
+ {id:"f5",type:"lost",item:"车钥匙",loc:"北门快递柜旁",time:"今天中午",cat:"钥匙",desc:"银灰色电动车钥匙，疑似在北门快递柜旁掏口袋时掉落"},
+ {id:"f6",type:"lost",item:"雨伞",loc:"公教楼B座3楼",time:"昨天",cat:"雨伞",desc:"在公教楼B座3楼上自习，把一把黑色长柄雨伞忘在座位边了"}
+];
+
+/* ================= 状态 & 基础工具函数 ================= */
+let state={};
+function initState(){state={loc:"图书馆",lf:JSON.parse(JSON.stringify(LF0)),acts:JSON.parse(JSON.stringify(ACTS0)),id:100,subscribed:false,pushed:false,failStreak:0};}
+initState();
+const $=s=>document.querySelector(s);
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function normLoc(t){if(!t)return null;t=String(t);if(LOCS.includes(t))return t;for(const k in LOC_ALIAS){if(t.includes(k))return LOC_ALIAS[k];}for(const n of LOCS){if(t.includes(n))return n;}return null;}
+function findLocIn(text){if(!text)return null;let best=null,idx=1e9;for(const n of LOCS){const i=text.indexOf(n);if(i>=0&&i<idx){idx=i;best=n;}}for(const k in LOC_ALIAS){const i=text.indexOf(k);if(i>=0&&i<idx){idx=i;best=LOC_ALIAS[k];}}return best;}
+function dist(a,b){const g={};EDGES.forEach(([x,y,w])=>{(g[x]=g[x]||[]).push([y,w]);(g[y]=g[y]||[]).push([x,w]);});const d={},Q=new Set(LOCS);LOCS.forEach(n=>d[n]=1e9);d[a]=0;while(Q.size){let u=null,best=1e9;Q.forEach(n=>{if(d[n]<best){best=d[n];u=n;}});if(u===null)break;Q.delete(u);(g[u]||[]).forEach(([v,w])=>{if(Q.has(v)&&d[u]+w<d[v])d[v]=d[u]+w;});}return d[b]>=1e9?99:d[b];}
+function pathNodes(a,b){const g={};EDGES.forEach(([x,y,w])=>{(g[x]=g[x]||[]).push([y,w]);(g[y]=g[y]||[]).push([x,w]);});const d={},prev={},Q=new Set(LOCS);LOCS.forEach(n=>d[n]=1e9);d[a]=0;prev[a]=null;while(Q.size){let u=null,best=1e9;Q.forEach(n=>{if(d[n]<best){best=d[n];u=n;}});if(u===null)break;Q.delete(u);(g[u]||[]).forEach(([v,w])=>{if(Q.has(v)&&d[u]+w<d[v]){d[v]=d[u]+w;prev[v]=u;}});}const p=[];let cur=b;while(cur){p.unshift(cur);cur=prev[cur];}return p;}
+function bigrams(s){s=String(s).toLowerCase().replace(/[\s,，。、!！?？·:：;；'’"“”()（）\-]/g,"");const g=[];for(let i=0;i<s.length-1;i++)g.push(s.substr(i,2));if(s.length===1)g.push(s);return g;}
+function matchLF(queryText,queryCat,queryLoc,excludeId,queryItem){
+ const posts=state.lf.filter(p=>p.id!==excludeId);
+ if(!posts.length)return[];
+ const df={};posts.forEach(p=>{new Set(bigrams(p.item+p.desc+p.loc)).forEach(b=>df[b]=(df[b]||0)+1);});
+ const N=posts.length;
+ const qg=bigrams(queryText);
+ const qtf={};qg.forEach(b=>qtf[b]=(qtf[b]||0)+1);
+ const qv={};for(const b in qtf)qv[b]=qtf[b]/qg.length*(Math.log((N+1)/((df[b]||0)+1))+1);
+ return posts.map(p=>{
+  const pg=bigrams(p.item+p.desc+p.loc);
+  const ptf={};pg.forEach(b=>ptf[b]=(ptf[b]||0)+1);
+  const pv={};for(const b in ptf)pv[b]=ptf[b]/pg.length*(Math.log((N+1)/((df[b]||0)+1))+1);
+  let dot=0,n1=0,n2=0;for(const k in qv){n1+=qv[k]*qv[k];if(pv[k])dot+=qv[k]*pv[k];}for(const k in pv)n2+=pv[k]*pv[k];
+  const sim=n1&&n2?dot/Math.sqrt(n1*n2):0;
+  const runs=[];let cur=null,last=null;
+  qg.forEach(b=>{if(pg.includes(b)){if(last&&b[0]===last[1]&&cur)cur+=b[1];else{if(cur)runs.push(cur);cur=b;}last=b;}});
+  if(cur)runs.push(cur);
+  let sc=sim*55+18;
+  const sameCat=queryCat&&p.cat===queryCat;if(sameCat)sc+=12;
+  const nameHit=queryItem&&p.item.includes(queryItem);if(nameHit)sc+=14;
+  if(queryLoc&&p.loc.includes(String(queryLoc).replace("广场","")))sc+=10;
+  sc=Math.min(Math.round(sc),96);
+  return {p,sim:Math.round(sim*100)/100,sc:Math.max(sc,0),runs:[...new Set(runs)].slice(0,4),sameCat:!!sameCat,nameHit:!!nameHit};
+ }).filter(r=>r.sc>=40).sort((a,b)=>b.sc-a.sc).slice(0,2);
+}
+
+/* ================= 工具实现（云端 LLM 与本地引擎共用） ================= */
+function toolRecommendFood(args){
+ const tastes=(args.tastes||[]).filter(Boolean);
+ const budget=typeof args.budget==="number"?args.budget:null;
+ const meal_time=args.meal_time==="早餐"||args.meal_time==="晚餐"?args.meal_time:"午餐";
+ if(args.location){const l=normLoc(args.location);if(l)state.loc=l;}
+ const loc=state.loc;
+ const out=FOODS.map(f=>{
+  let s=0,rs=[];
+  tastes.forEach(t=>{if(f.tags.includes(t)){s+=25;rs.push("符合『"+t+"』口味");}});
+  if(budget!=null){if(f.price<=budget){s+=20;rs.push("¥"+f.price+" 在预算内");}else if(f.price<=budget+5){s+=5;rs.push("略超预算但接近");}else{s-=30;rs.push("超出预算");}}
+  s+=(f.rating-4.2)*12;rs.push("评分 "+f.rating);
+  const q=Math.round(f.queue*(meal_time==="午餐"?1:0.4));
+  if(meal_time==="午餐"&&q>=18){s-=10;rs.push("午市排队约"+q+"分钟");}
+  else if(q<=8)rs.push("基本不用排队");else rs.push("排队约"+q+"分钟");
+  const d=dist(loc,f.node);
+  if(d===0)rs.push("就在这里");
+  else if(d<=5){s+=15;rs.push("距你仅"+d+"分钟步行");}else if(d<=10){s+=8;rs.push("距你"+d+"分钟步行");}else rs.push("距你"+d+"分钟步行");
+  return {f,s,rs};
+ }).sort((a,b)=>b.s-a.s).slice(0,3);
+ const results=out.map(o=>({name:o.f.name,place:o.f.place,price:o.f.price,rating:o.f.rating,walk_minutes:dist(loc,o.f.node),queue_minutes:Math.round(o.f.queue*(meal_time==="午餐"?1:0.4)),reasons:o.rs,desc:o.f.desc}));
+ return {data:{from:loc,meal_time:meal_time,results},html:renderFoodCards(results,loc)};
+}
+function toolPostLost(args){
+ const type=args.type==="found"?"found":"lost";
+ const item=args.item||"物品";
+ const loc=normLoc(args.location)||findLocIn(args.description||"")||"未知地点";
+ const timeDesc=args.time_desc||"今天";
+ const cat=args.category||catOf(item)||"其他";
+ const desc=(args.description||"")+"";
+ const post={id:"p"+(state.id++),type,item,loc,time:timeDesc,cat,desc,isNew:true};
+ state.lf.unshift(post);renderWall();
+ const matches=matchLF(item+" "+desc,cat,loc,post.id,item).filter(m=>m.p.type!==type);
+ return {data:{posted:{id:post.id,type,item,loc,time:timeDesc},matches:matches.map(m=>({item:m.p.item,loc:m.p.loc,time:m.p.time,type:m.p.type,score:m.sc,desc:m.p.desc}))},
+  html:renderLostPost(post)+(matches.length?matches.map(m=>renderMatch(m,post)).join(""):"")};
+}
+function toolSearchLost(args){
+ const q=args.query||args.item||"";
+ const cat=args.category||catOf(q);
+ const matches=matchLF(q,cat,null,null,q);
+ return {data:{query:q,matches:matches.map(m=>({item:m.p.item,loc:m.p.loc,time:m.p.time,type:m.p.type,score:m.sc,desc:m.p.desc}))},
+  html:matches.length?matches.map(m=>renderMatch(m,null)).join(""):null};
+}
+function toolFindActs(args){
+ const interests=(args.interests||[]).filter(Boolean);
+ const tw=args.time_window||"";
+ let pool=state.acts.slice();
+ if(/周末/.test(tw))pool=pool.filter(a=>/周六|周日/.test(a.time));
+ if(interests.length){const hit=pool.filter(a=>interests.some(t=>a.tags.includes(t)));if(hit.length)pool=hit.sort((a,b)=>a.left-b.left);}
+ return {data:{activities:pool.slice(0,3)},html:pool.slice(0,3).map(a=>renderAct(a)).join("")};
+}
+function toolPlanRoute(args){
+ const to=normLoc(args.to)||normLoc(args.destination||"");
+ if(!to)return {data:{error:"目的地无法识别，请使用校园地名（如 五餐/时光塔广场/公教楼）"},html:null};
+ const from=normLoc(args.from)||state.loc;
+ const nodes=pathNodes(from,to);
+ const walk=dist(from,to),bike=Math.max(Math.ceil(walk*0.35+1),2);
+ const spot=SPOTS.find(s=>nodes.includes(s.node)&&s.node!==from&&s.node!==to);
+ return {data:{from,to,path:nodes,walk_minutes:walk,bike_minutes:bike,meters:walk*80,spot:spot?{name:spot.name,desc:spot.desc}:null},
+  html:renderRoute(from,to,nodes,walk,bike,spot)};
+}
+function toolTour(){
+ const spots=SPOTS.slice().sort((a,b)=>dist(state.loc,a.node)-dist(state.loc,b.node));
+ return {data:{current_loc:state.loc,spots,top_spots:spots.slice(0,3).map(s=>({name:s.name,walk_minutes:dist(state.loc,s.node)}))},html:renderTour(spots)};
+}
+function toolSubscribe(args){
+ const item=args.item||"该类物品",cat=args.category||catOf(item)||"其他";
+ state.subscribed=true;
+ schedulePush(item,cat);
+ return {data:{subscribed:true,item},html:renderNote("🔔 已开启蹲守订阅：新『"+item+"』招领帖且匹配分 ≥45% 时将主动推送提醒，不用翻群。")};
+}
+function toolJoin(args){
+ const a=state.acts.find(x=>x.id===args.activity_id);
+ if(!a)return {data:{error:"活动不存在"},html:null};
+ if(a.left<=0)return {data:{error:"已满员"},html:renderNote("这场已经满员啦，看看其他活动？")};
+ a.left--;renderWall();
+ return {data:{joined:a.title,left:a.left,time:a.time,place:a.at},html:renderNote("✅ 报名成功：<b>"+esc(a.title)+"</b> · 剩 "+a.left+" 人。需要我帮你记入日程，或者找个搭子一起去吗？")};
+}
+function toolUpdateLoc(args){
+ const l=normLoc(args.location);
+ if(!l)return {data:{error:"位置无法识别"},html:null};
+ state.loc=l;
+ return {data:{location:l},html:renderNote("📍 已更新你的位置：<b>"+esc(l)+"</b>。后续推荐和路线都会以此为起点。")};
+}
+const TOOL_IMPL={recommend_food:toolRecommendFood,post_lost_item:toolPostLost,search_lost_wall:toolSearchLost,find_activities:toolFindActs,plan_route:toolPlanRoute,campus_tour:toolTour,subscribe_watch:toolSubscribe,join_activity:toolJoin,update_location:toolUpdateLoc};
+
+/* ================= 卡片渲染器 ================= */
+function renderFoodCards(results,from){
+ return results.map(o=>'<div class="rcard"><div class="rt"><span class="ic" style="background:var(--gold-bg)">🍜</span>'+esc(o.name)+' <span class="tag t-green">¥'+o.price+'</span><span class="tag t-gray">'+esc(o.place)+'</span></div>'
+ +'<div class="rmeta">'+esc(o.desc)+' · 评分 '+o.rating+' · 距'+esc(from)+(o.walk_minutes===0?" 0":" "+o.walk_minutes)+'分钟</div><div class="rrs">'
+ +o.reasons.map(r=>'<span class="why">✓ '+esc(r)+"</span>").join("")
+ +'</div><div class="acts"><button data-act="route" data-to="'+esc(o.name)+'">🧭 带我去</button><button data-act="buddy">🧑‍🤝‍🧑 找饭搭子</button></div></div>').join("");
+}
+function renderLostPost(p){
+ return '<div class="rcard"><div class="rt"><span class="ic" style="background:'+(p.type==="found"?"var(--red-bg)":"var(--blue-bg)")+'">'+(p.type==="found"?"🙏":"📢")+'</span>'+(p.type==="found"?'<span class="badge bd-found">招领帖</span>':'<span class="badge bd-lost">寻物帖</span>')+esc(p.item)+' <span class="tag t-gray">'+esc(p.loc)+'</span><span class="tag t-gray">'+esc(p.time)+'</span></div>'
+ +'<div class="rmeta">已同步失物墙 · AI 自动提取：物品『'+esc(p.item)+'』· 地点『'+esc(p.loc)+'』· 时间『'+esc(p.time)+'』</div>'
+ +'<div class="rmeta">🔒 隐私：联系方式默认隐藏，匹配确认后互显；30 天自动过期。</div></div>';
+}
+function renderMatch(m,post){
+ return '<div class="rcard"><div class="rt"><span class="ic" style="background:var(--green-bg)">🔎</span>'+(m.p.type==="found"?'<span class="badge bd-found">招领</span>':'<span class="badge bd-lost">寻物</span>')+esc(m.p.item)+' <span class="tag t-gray">'+esc(m.p.loc)+'</span><span class="tag t-green">匹配度 '+m.sc+'%</span></div>'
+ +'<div class="rmeta">'+esc(m.p.desc)+"</div>"
+ +'<div class="scorebar"><i data-w="'+m.sc+'"></i></div>'
+ +'<div class="rrs">'+(m.runs.length?'<span class="why">命中词：'+m.runs.map(r=>esc(r)).join(" / ")+"</span>":"")+(m.nameHit?'<span class="why">✓ 物品名吻合</span>':"")+(m.sameCat?'<span class="why">✓ 类别一致</span>':"")+'<span class="why">✓ 语义模糊匹配</span></div>'
+ +'<div class="acts"><button data-act="contact">📞 交换联系方式（需对方确认）</button>'+(post?'<button data-act="watch" data-item="'+esc(post.item)+'" data-cat="'+esc(post.cat)+'">🔔 蹲守订阅</button>':"")+"</div></div>";
+}
+function renderAct(a){
+ const left=a.left<=5?'<span class="tag t-red">仅剩'+a.left+"人</span>":'<span class="tag t-green">余'+a.left+'人</span>';
+ return '<div class="rcard"><div class="rt"><span class="ic" style="background:var(--violet-bg)">🎪</span>'+esc(a.title)+'</div><div class="rmeta">🕒 '+esc(a.time)+" · 📍 "+esc(a.at)+" · 主办："+esc(a.org)+" · "+left+'</div><div class="rrs">'+a.tags.map(t=>'<span class="tag t-violet">#'+esc(t)+"</span>").join("")
+ +'</div><div class="acts"><button data-act="join" data-id="'+a.id+'">✅ 报名</button><button data-act="buddy" data-id="'+a.id+'">🧑‍🤝‍🧑 找搭子</button><button data-act="cal" data-id="'+a.id+'">📅 一键入日程</button></div></div>';
+}
+function renderRoute(from,to,nodes,walk,bike,spot){
+ let h='<div class="rcard"><div class="rt"><span class="ic" style="background:var(--cyan-bg)">🧭</span>'+esc(from)+" → "+esc(to)+"</div>"
+  +'<div class="rmeta">🚶 步行 <b>'+walk+' 分钟</b>（约 '+walk*80+'米） · 🛵 共享电动车约 <b>'+bike+' 分钟</b></div><div class="rmeta" style="margin-top:6px">'
+  +nodes.map((n,i)=>'<span class="tag t-cyan">'+esc(n)+"</span>"+(i<nodes.length-1?"→ ":"")).join("")+"</div>";
+ if(walk>12)h+='<div class="rmeta">💡 路程较远，建议骑行或预留充足时间。</div>';
+ if(spot)h+='<div class="rmeta">🌟 顺路景点：<b>'+esc(spot.name)+"</b> —— "+esc(spot.desc)+"</div>";
+ const food=FOODS.some(f=>f.node===to);
+ if(food)h+='<div class="acts"><button data-act="food-near" data-loc="'+esc(to)+'">🍜 看看附近吃什么</button></div>';
+ return h+"</div>";
+}
+function renderTour(spots){
+ let h='<div class="rcard"><div class="rt"><span class="ic" style="background:var(--cyan-bg)">🗺</span>师大核心打卡地图（按距你远近排序）</div>';
+ spots.slice(0,4).forEach(s=>{h+='<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)"><b>📍 '+esc(s.name)+'</b> <span class="tag t-cyan">距你 '+dist(state.loc,s.node)+' 分钟</span><div class="rmeta">'+esc(s.desc)+"</div></div>";});
+ h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><b>🎫 官方推荐一日游（访客版）</b><div class="rmeta">北门 → 时光塔广场 → 博物馆 → 洗月湖 → 慧泉+图书馆外景 → 公教楼 → 三餐（午餐）→ 师生活动中心「真知·有礼」文创店 → 风雨操场 → 诚朴园 → 北门，全程步行约 4–5 小时</div><div class="rmeta">📌 访客提示：入校需在「河北师大平安校园」公众号提前预约（每日 500 人）；食堂仅支持校园卡，三餐、五餐部分档口可扫码。</div></div></div>';
+ return h;
+}
+function renderNote(html){return '<div class="rcard" style="background:var(--green-bg);border-color:#c8e8d8">'+html+"</div>";}
+
+/* ================= 主动推送（订阅后触发） ================= */
+function schedulePush(item,cat){
+ if(state.pushed)return;
+ setTimeout(()=>{
+  if(state.pushed)return;state.pushed=true;
+  const np={id:"p"+(state.id++),type:"found",item:cat==="证件卡类"?"校园卡":item,loc:"风雨操场看台",time:"刚刚",cat,desc:"刚刚在风雨操场看台捡到"+(cat==="证件卡类"?"一张校园卡，已交至师生活动中心失物代收点":item+"，已交至师生活动中心失物代收点"),isNew:true};
+  state.lf.unshift(np);renderWall();
+  const ms=matchLF(np.item+" "+np.desc,cat,null,null,np.item);
+  const sc=ms.length?Math.max(ms[0].sc,58):58;
+  const bubble=addAI();
+  bubble.text.innerHTML="🔔 <b>主动提醒</b>：你蹲守的『"+esc(np.item)+"』有新线索啦！不需要你做任何操作，我一直在替你盯着。";
+  bubble.bub.insertAdjacentHTML("beforeend",'<div class="rcard"><div class="rt"><span class="badge bd-new">新招领</span>'+esc(np.item)+' <span class="tag t-gray">风雨操场看台</span><span class="tag t-green">匹配度 '+sc+'%</span></div><div class="rmeta">'+esc(np.desc)+'</div><div class="scorebar"><i data-w="'+sc+'"></i></div><div class="acts"><button data-act="contact">📞 交换联系方式（需对方确认）</button></div></div>');
+  animBars(bubble.bub);scrollLog();
+ },6000);
+}
+
+/* ================= 聊天 UI 基础 ================= */
+function scrollLog(){const l=$("#chatlog");l.scrollTop=l.scrollHeight;}
+function addUser(text){const log=$("#chatlog");const d=document.createElement("div");d.className="msg user";d.innerHTML='<div class="who">🙂</div><div class="bub">'+esc(text)+"</div>";log.appendChild(d);scrollLog();return d;}
+function addAI(){const log=$("#chatlog");const d=document.createElement("div");d.className="msg ai";const bub=document.createElement("div");bub.className="bub";const who=document.createElement("div");who.className="who";who.textContent="🛕";bub.innerHTML='<div class="txt"></div>';d.appendChild(who);d.appendChild(bub);log.appendChild(d);scrollLog();return {el:d,bub:bub,text:bub.querySelector(".txt")};}
+function addTyping(){const log=$("#chatlog");const d=document.createElement("div");d.className="msg ai";d.innerHTML='<div class="who">🛕</div><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div>';log.appendChild(d);scrollLog();return d;}
+function addSys(text){const log=$("#chatlog");const d=document.createElement("div");d.className="sysline";d.textContent=text;log.appendChild(d);scrollLog();}
+function toolChip(bub,name,args){
+ const chip=document.createElement("div");chip.className="toolchip";
+ const short=JSON.stringify(args||{}).slice(0,80);
+ chip.innerHTML='<span class="tw"></span> '+esc(name)+"("+esc(short)+(JSON.stringify(args||{}).length>80?"…":"")+")";
+ bub.appendChild(chip);scrollLog();return chip;
+}
+function animBars(scope){(scope||document).querySelectorAll(".scorebar i[data-w]").forEach(el=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=el.dataset.w+"%";}));el.removeAttribute("data-w");});}
+function chips(list){const log=$("#chatlog");const c=document.createElement("div");c.className="chips";list.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>send(t);c.appendChild(b);});log.appendChild(c);scrollLog();}
+
+/* ================= Agent 工具定义（给 LLM 的 schema） ================= */
+const TOOL_DEFS=[
+ {type:"function",function:{name:"recommend_food",description:"根据口味/预算/位置/时段，从河北师大6大餐厅13个档口中推荐美食（含排队/距离/口碑打分）",parameters:{type:"object",properties:{tastes:{type:"array",items:{type:"string",enum:["辣","麻辣","清淡","甜","面食","实惠","快","环境好","下饭","暖胃","小吃","聚餐"]},description:"用户口味偏好，没提到就不要编"},budget:{type:"number",description:"人均预算（元）"},meal_time:{type:"string",enum:["早餐","午餐","晚餐"]},location:{type:"string",description:"用户当前所在位置（校园地名），若用户说了新位置就传，否则省略"}},required:[]}}},
+ {type:"function",function:{name:"post_lost_item",description:"发布失物招领帖（用户丢了东西→type=lost；捡到东西→type=found），并自动执行语义匹配",parameters:{type:"object",properties:{type:{type:"string",enum:["lost","found"]},item:{type:"string",description:"物品名，如 校园卡/黑色雨伞/保温杯"},location:{type:"string",description:"地点（校园地名）"},time_desc:{type:"string",description:"丢失/捡到时间描述，如 昨晚/今早"},description:{type:"string",description:"用户原始描述（用于语义匹配）"},category:{type:"string",enum:["证件卡类","水杯","雨伞","钥匙","耳机","衣帽","书籍","手表","眼镜","其他"]}},required:["type","item"]}}},
+ {type:"function",function:{name:"search_lost_wall",description:"在失物墙检索相关线索（不发帖），用于用户问『有没有人捡到…』",parameters:{type:"object",properties:{query:{type:"string",description:"要找的物品及特征"},category:{type:"string"}},required:["query"]}}},
+ {type:"function",function:{name:"find_activities",description:"按兴趣标签和时间查找近期校园活动",parameters:{type:"object",properties:{interests:{type:"array",items:{type:"string",enum:["跑步","运动","音乐","演出","比赛","英语","晨读","读书","摄影","试讲","教资","师范","美食","探店","聚餐","讲座","学术","志愿","校史","讲解"]}},time_window:{type:"string",enum:["本周","周末","不限"],description:"时间范围，没提到就是不限"}},required:[]}}},
+ {type:"function",function:{name:"plan_route",description:"规划校园内两地之间的步行路线（含ETA、顺路景点）",parameters:{type:"object",properties:{from:{type:"string",description:"起点（校园地名），用户说了起点才传"},to:{type:"string",description:"目的地（校园地名）",},"destination":{type:"string",description:"目的地（备用字段，若to为空则读这里"}},required:[]}}},
+ {type:"function",function:{name:"campus_tour",description:"获取校园景点导览与官方推荐一日游路线（新生/访客场景）",parameters:{type:"object",properties:{},required:[]}}},
+ {type:"function",function:{name:"subscribe_watch",description:"为用户开启失物蹲守订阅：有匹配新帖时主动推送提醒",parameters:{type:"object",properties:{item:{type:"string"},category:{type:"string"}},required:["item"]}}},
+ {type:"function",function:{name:"join_activity",description:"为用户报名一场活动",parameters:{type:"object",properties:{activity_id:{type:"string",enum:["a1","a2","a3","a4","a5","a6","a7","a8"]}},required:["activity_id"]}}},
+ {type:"function",function:{name:"update_location",description:"更新用户当前所在位置",parameters:{type:"object",properties:{location:{type:"string",description:"校园地名"}},required:["location"]}}}
+];
+
+/* ================= 云端 Agent 循环 ================= */
+let cloud=null,MODEL=null,CONV_ID=null,history=[];
+let mode="wait"; // wait | cloud | local
+function setBadge(m,extra){
+ const b=$("#engineBadge");
+ if(m==="cloud"){b.className="eb-cloud";b.innerHTML="<i></i>云端大模型"+(extra?" · "+esc(extra):"");}
+ else if(m==="local"){b.className="eb-local";b.innerHTML="<i></i>本地降级引擎";}
+ else{b.className="eb-wait";b.textContent="◌ 引擎检测中…";}
+}
+async function initCloud(){
+ if(!window.WorkBuddyCloud){throw new Error("SDK 未加载");}
+ cloud=WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUBLIC_CONFIG.endpoint,oauthRelayBaseUrl:PUBLIC_CONFIG.oauthRelayBaseUrl,publishableKey:PUBLIC_CONFIG.publishableKey});
+ const list=await cloud.llm.models.list();
+ const ok=list.filter(m=>m.disabled!==true);
+ if(!ok.length)throw new Error("无可用模型");
+ MODEL=(function(){
+  const PREF=["fast-model","glm-5.3-flash","balanced-model","deepseek-v4-flash","minimax-m3.1-flash","hunyuan-chat","deepseek-v4.1-flash","default","auto","hy4std","hy4free","hy4flash-free"];
+  const cands=PREF.map(id=>ok.find(m=>m.id===id)).filter(Boolean);
+  return cands.find(m=>m.supportsToolCall!==false)||cands[0]||ok.find(m=>m.supportsToolCall===true)||ok[0];
+ })();
+ CONV_ID="xiaota-"+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));
+}
+function trimHistory(){
+ if(history.length<=30)return;
+ history=history.slice(-22);
+ while(history.length&&history[0].role==="tool")history.shift();
+ if(history.length&&history[0].role==="assistant")history=history.slice(1);
+}
+function executeTool(name,args){
+ const fn=TOOL_IMPL[name];
+ if(!fn){return {data:{error:"未知工具 "+name},html:null};}
+ try{const r=fn(args||{});return r||{data:{},html:null};}
+ catch(e){console.warn("tool error",name,e);return {data:{error:String(e&&e.message||e)},html:null};}
+}
+async function streamCreate(messages,useTools,ui,onFirstToken){
+ const controller=new AbortController();
+ let idle=null;
+ const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(()=>{try{controller.abort();}catch(e){}},30000);};
+ resetIdle();
+ const req={model:MODEL.id,messages,stream:true,temperature:0.7,conversationId:CONV_ID,stream_options:{include_usage:true},signal:controller.signal};
+ if(useTools)req.tools=TOOL_DEFS;
+ const acc={content:"",toolCalls:new Map(),finish:null,started:false};
+ try{
+  for await(const chunk of cloud.llm.chat.completions.create(req)){
+   resetIdle();
+   const choice=chunk.choices[0]||{};
+   const delta=choice.delta||{};
+   if(delta.content){
+    if(!acc.started){acc.started=true;if(onFirstToken)onFirstToken();}
+    acc.content+=delta.content;
+    ui.appendText(delta.content);
+   }
+   if(delta.reasoning_content){/* 思维链不渲染 */}
+   if(delta.tool_calls){
+    for(const tc of delta.tool_calls){
+     const ex=acc.toolCalls.get(tc.index)||{id:"",name:"",arguments:""};
+     if(tc.id)ex.id=tc.id;
+     if(tc.function&&tc.function.name)ex.name=tc.function.name;
+     if(tc.function&&tc.function.arguments)ex.arguments+=tc.function.arguments;
+     acc.toolCalls.set(tc.index,ex);
+    }
+   }
+   if(choice.finish_reason){acc.finish=choice.finish_reason;}
+  }
+ }finally{clearTimeout(idle);}
+ return acc;
+}
+async function cloudTurn(userText){
+ history.push({role:"user",content:userText});
+ const typing=addTyping();
+ let seg=null;
+ const newSeg=prev=>{seg=makeLazyUI(prev);};
+ newSeg(null);
+ try{
+  for(let round=0;round<3;round++){
+   trimHistory();
+   const messages=[{role:"system",content:SYS_PROMPT+"\n【用户当前位置】"+state.loc+"（工具自动携带，位置变更须通过 update_location）"},...history];
+   const acc=await streamCreate(messages,true,seg,()=>{typing.remove();seg.showCaret();});
+   typing.remove();
+   if(acc.toolCalls.size&&acc.finish==="tool_calls"){
+    seg.endText();
+    const bub=seg.bub,anchor=seg.el;
+    history.push({role:"assistant",content:acc.content||"",tool_calls:[...acc.toolCalls.values()].map(tc=>({id:tc.id,type:"function",function:{name:tc.name,arguments:tc.arguments||"{}"}}))});
+    for(const [,tc] of acc.toolCalls){
+     const chipEl=toolChip(bub,tc.name,safeParse(tc.arguments));
+     const res=executeTool(tc.name,safeParse(tc.arguments));
+     if(res.html)bub.insertAdjacentHTML("beforeend",res.html);
+     chipEl.classList.add("done");const tw=chipEl.querySelector(".tw");if(tw)tw.remove();
+     history.push({role:"tool",tool_call_id:tc.id,content:JSON.stringify(res.data).slice(0,1500)});
+    }
+    animBars(bub);scrollLog();
+    newSeg(anchor);
+    continue;
+   }
+   seg.endText();
+   if(acc.content)history.push({role:"assistant",content:acc.content});
+   state.failStreak=0;
+   return;
+  }
+ }catch(e){
+  typing.remove();
+  throw e;
+ }
+}
+function safeParse(s){try{return JSON.parse(s||"{}");}catch(e){return {};}}
+function makeLazyUI(prevEl){
+ let s=null;
+ function ensure(){
+  if(!s){
+   if(prevEl){const bub=prevEl.querySelector(".bub");const txt=document.createElement("div");txt.className="txt";bub.appendChild(txt);s={bub,txt,buf:"",el:prevEl};}
+   else{const b=addAI();b.text.remove();const txt=document.createElement("div");txt.className="txt";b.bub.insertBefore(txt,b.bub.firstChild);s={bub:b.bub,txt,buf:"",el:b.el};}
+  }
+  return s;
+ }
+ return {
+  appendText(t){const x=ensure();x.buf+=t;x.txt.textContent=x.buf;scrollLog();},
+  showCaret(){const x=ensure();x.txt.insertAdjacentHTML("beforeend",'<span class="caret"></span>');},
+  endText(){if(!s)return;const c=s.txt.querySelector(".caret");if(c)c.remove();if(!s.buf.trim())s.txt.remove();},
+  get bub(){return ensure().bub;},
+  get el(){return ensure().el;}
+ };
+}
+
+/* ================= 本地降级引擎（离线时） ================= */
+const KW={
+ food:[["吃",2],["好吃",2],["美食",2],["饿",2],["干饭",2],["馋",2],["辣",1],["面",1],["米饭",1],["奶茶",1],["咖啡",1],["预算",1],["水饺",1],["板面",1],["探店",1],["清淡",1]],
+ lost:[["丢",3],["丢了",3],["遗失",3],["捡到",3],["捡了",3],["拾到",3],["不见了",2],["找不",2],["失物",3],["招领",3],["校园卡",2],["一卡通",2],["钥匙",1],["水杯",1],["保温杯",1],["雨伞",1],["耳机",1]],
+ act:[["活动",3],["讲座",3],["社团",2],["招新",2],["比赛",2],["演出",2],["跑步",2],["夜跑",2],["晨读",2],["英语角",2],["搭子",2],["报名",2],["好玩的事",2],["试讲",2],["教资",2],["志愿",2],["摄影",2],["音乐",1]],
+ route:[["怎么走",3],["怎么去",3],["路线",3],["导航",3],["带我去",3],["怎么到",3],["游览",2],["参观",2]],
+ tour:[["好玩的地方",3],["景点",3],["逛逛",3],["导览",3],["风景",2],["打卡",2],["攻略",2],["新生",1],["一日游",3],["访客",2]]
+};
+function detect(text){const sc={food:0,lost:0,act:0,route:0,tour:0};for(const d in KW)KW[d].forEach(([k,w])=>{if(text.includes(k))sc[d]+=w;});if(sc.tour>0&&(text.includes("活动")||text.includes("讲座")))sc.tour=0;if(sc.route>0&&sc.tour>0&&!/怎么走|怎么去|路线|导航/.test(text))sc.route=0;return sc;}
+function localTurn(text){
+ const sc=detect(text);
+ const m=text.match(/(?:我现在在|我人在)(.{0,10})/);
+ if(m){const l=normLoc(m[1]);if(l){state.loc=l;}}
+ let did=false;
+ if(sc.route>=3){
+  let to=null;const toM=text.match(/(?:怎么去|怎么走|怎么到|去|到|回|带我)([^,，。!?？！]*)/);if(toM)to=normLoc(toM[1])||findLocIn(toM[1]);
+  let from=null;const fm=text.match(/从([^,，。!?？！]+)/);if(fm)from=normLoc(fm[1])||findLocIn(fm[1]);
+  if(to){const b=addAI();b.text.textContent="帮你规划好啦 👇";const r=toolPlanRoute({from:from||undefined,to});b.bub.insertAdjacentHTML("beforeend",r.html||"");animBars(b.bub);did=true;}
+  else if(/参观|游览|攻略|一日游|访客/.test(text)){const b=addAI();b.text.textContent="带你逛逛师大的宝藏地标 👇";const r=toolTour();b.bub.insertAdjacentHTML("beforeend",r.html);did=true;}
+ }
+ if(sc.food>=2){const b=addAI();b.text.textContent="根据你的需求，从 13 个档口里挑出 Top3 👇";const r=toolRecommendFood({tastes:["辣","麻辣","清淡","实惠","快","聚餐","环境好","暖胃","面食","小吃","下饭","甜"].filter(t=>text.includes(t)),budget:(text.match(/(\d{1,3})\s*元/)||[])[1]?parseInt(text.match(/(\d{1,3})\s*元/)[1]):null,meal_time:/早上|早饭/.test(text)?"早餐":/晚上|晚饭/.test(text)?"晚餐":"午餐"});b.bub.insertAdjacentHTML("beforeend",r.html);animBars(b.bub);did=true;}
+ if(sc.lost>=3){const b=addAI();const role=/捡到|捡了|拾到/.test(text)?"found":"lost";const item=(text.match(/(校园卡|一卡通|保温杯|水杯|雨伞|伞|钥匙|耳机|帽子|棒球帽|手表|眼镜)/)||[])[1]||"物品";b.text.textContent=role==="found"?"谢谢拾金不昧！已发布招领帖并寻找失主 👇":"已为你发布寻物帖，马上匹配失物墙线索 👇";const r=toolPostLost({type:role,item,location:findLocIn(text)||undefined,time_desc:/昨晚/.test(text)?"昨晚":/今早/.test(text)?"今早":/昨天/.test(text)?"昨天":"今天",description:text});b.bub.insertAdjacentHTML("beforeend",r.html||"");animBars(b.bub);did=true;}
+ if(sc.act>=2){const b=addAI();const ints=["跑步","音乐","英语","晨读","摄影","试讲","教资","志愿","校史","美食","探店","讲座","运动","演出"].filter(t=>text.includes(t));b.text.textContent=ints.length?"根据你的兴趣『"+ints.join("/")+"』挑了几场 👇":"近期热门活动给你挑好了 👇";const r=toolFindActs({interests:ints,time_window:/周末/.test(text)?"周末":"不限"});b.bub.insertAdjacentHTML("beforeend",r.html||"");did=true;}
+ if(sc.tour>=2){const b=addAI();b.text.textContent="欢迎来到河北师范大学！这是核心打卡地图 👇";const r=toolTour();b.bub.insertAdjacentHTML("beforeend",r.html);did=true;}
+ if(!did){const b=addAI();b.text.innerHTML="我是<b>师小塔</b>，目前会这些——<div class='rrs' style='margin-top:8px'><span class='why'>🍜 美食推荐</span><span class='why'>🔑 失物招领</span><span class='why'>🎪 活动社交</span><span class='why'>🗺 出行导览</span></div><div style='margin-top:6px'>（当前为离线降级模式，连接正式链接可体验完整大模型对话）</div>";}
+}
+
+/* ================= 主发送逻辑 ================= */
+let busy=false;
+async function send(preset){
+ if(busy)return;
+ const inp=$("#inp");
+ const text=(preset||inp.value).trim();
+ if(!text)return;
+ if(!preset)inp.value="";
+ busy=true;$("#send").disabled=true;
+ addUser(text);
+ try{
+  if(mode==="cloud"){await cloudTurn(text);}
+  else{await sleep(350);localTurn(text);}
+ }catch(e){
+  console.warn("cloud turn failed:",e);
+  state.failStreak++;
+  const code=e&&e.error&&e.error.code||"";
+  let hint="云端大模型暂时不可用（"+(code||"网络异常")+"），已切换本地降级引擎。";
+  if(code==="capability_disabled")hint="云端模型能力未开启，请在 WorkBuddy 控制台开启后重试。当前为本地降级引擎。";
+  if(code==="login_required")hint="当前访问模式需登录，已切换本地降级引擎。";
+  if(/^auth_/.test(code))hint="当前页面域名与云服务不匹配（本地预览时常见），已切换本地降级引擎——请通过正式在线链接访问以启用大模型。";
+  addSys(hint);
+  localTurn(text);
+  if(state.failStreak>=2){mode="local";setBadge("local");}
+ }finally{
+  busy=false;$("#send").disabled=false;scrollLog();
+ }
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+/* ================= 快捷按钮 ================= */
+$("#chatlog").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const act=b.dataset.act;if(!act)return;
+ const id=b.dataset.id,to=b.dataset.to,loc=b.dataset.loc,item=b.dataset.item,cat=b.dataset.cat;
+ if(act==="route"){
+  const node=FOODS.find(f=>f.name===to);const dest=node?node.node:to;
+  addSys("快捷操作：带我去 "+dest);
+  const b2=addAI();b2.text.textContent="路线规划好了 👇";
+  const r=toolPlanRoute({to:dest});b2.bub.insertAdjacentHTML("beforeend",r.html||"");animBars(b2.bub);
+ }
+ if(act==="food-near"){const old=state.loc;state.loc=loc;const b2=addAI();b2.text.textContent="看看 "+loc+" 的档口 👇";const r=toolRecommendFood({location:loc});b2.bub.insertAdjacentHTML("beforeend",r.html);state.loc=old;animBars(b2.bub);}
+ if(act==="buddy"){
+  const a=id?state.acts.find(x=>x.id===id):state.acts.find(x=>x.tags.includes("美食"))||state.acts[0];
+  const b2=addAI();b2.text.innerHTML="🧑‍🤝‍🧑 已为你匹配到 <b>3 位</b>同样对『"+esc(a.title)+"』感兴趣的同学（@奶绿三分糖 @北洋路的猫 @公教楼蹲坐王）。<div class='rmeta'>🔒 搭子撮合采用双向授权，对方同意后才互显昵称，报名信息不公开。</div>";
+ }
+ if(act==="join"){const b2=addAI();const r=toolJoin({activity_id:id});b2.bub.insertAdjacentHTML("beforeend",r.html);if(mode==="cloud")history.push({role:"user",content:"（快捷操作）我报名了活动 "+(state.acts.find(x=>x.id===id)||{}).title});}
+ if(act==="cal"){const a=state.acts.find(x=>x.id===id);const b2=addAI();b2.text.innerHTML="📅 已加入你的日程：<b>"+esc(a.title)+"</b> · "+esc(a.time)+" · "+esc(a.at)+"。<br>⏰ 到时候我会提前提醒你，并附上从你所在位置出发的时间建议。";}
+ if(act==="contact"){const b2=addAI();b2.text.innerHTML="📞 已发送交换联系请求。<div class='rmeta'>对方确认后你们将互见联系方式（默认脱敏显示 137****2233）。这是『匹配后授权可见』的隐私设计——防爬取、防骚扰。</div>";}
+ if(act==="watch"){const b2=addAI();const r=toolSubscribe({item:item,category:cat});b2.bub.insertAdjacentHTML("beforeend",r.html);}
+});
+
+/* ================= 右侧墙 ================= */
+let wallTab="lf";
+function switchWall(t){wallTab=t;$("#tab-lf").classList.toggle("on",t==="lf");$("#tab-act").classList.toggle("on",t==="act");renderWall();}
+function renderWall(){
+ $("#lfCount").textContent=state.lf.length;
+ $("#actCount").textContent=state.acts.length;
+ const el=$("#wallist");
+ if(wallTab==="lf"){
+  el.innerHTML=state.lf.map(p=>{
+   const b=p.type==="found"?'<span class="badge bd-found">招领</span>':'<span class="badge bd-lost">寻物</span>';
+   const nb=p.isNew?' <span class="newbadge">NEW</span>':"";
+   return '<div class="witem" data-q="'+esc(p.item)+'"><div class="t">'+b+esc(p.item)+nb+'</div><div class="m">'+esc(p.loc)+" · "+esc(p.time)+"</div></div>";
+  }).join("");
+  el.querySelectorAll(".witem").forEach(w=>{w.onclick=()=>{
+   if(busy)return;
+   const q="帮我找『"+w.dataset.q+"』的相关线索";
+   addUser(q);
+   if(mode==="cloud"){sendCloudOnly(q);}
+   else{addSys("快捷检索："+q);const b2=addAI();const r=toolSearchLost({query:q});b2.bub.insertAdjacentHTML("beforeend",r.html||'<div class="rmeta">暂无高置信线索</div>');animBars(b2.bub);}
+  };});
+  state.lf.forEach(p=>p.isNew=false);
+ }else{
+  el.innerHTML=state.acts.map(a=>{
+   const left=a.left<=5?'<span style="color:var(--red);font-weight:700">仅剩'+a.left+"</span>":"余 "+a.left;
+   return '<div class="witem"><div class="t">🎪 '+esc(a.title)+"</div><div class='m'>"+esc(a.time)+" · "+esc(a.at)+"</div><div class='m'>"+left+" 人可报 · "+a.tags.map(t=>"#"+esc(t)).join(" ")+"</div></div>";
+  }).join("");
+ }
+}
+async function sendCloudOnly(q){
+ busy=true;$("#send").disabled=true;
+ try{if(mode==="cloud")await cloudTurn(q);else{await sleep(350);localTurn(q);}}
+ catch(e){addSys("云端暂时不可用，已用本地引擎检索。");localTurn(q);}
+ finally{busy=false;$("#send").disabled=false;}
+}
+
+/* ================= 启动 ================= */
+function greet(){
+ const b=addAI();
+ b.text.innerHTML="你好呀！我是<b>师小塔</b>——河北师范大学的校园生活智能体 🛕<br>怀天下、求真知；问小塔、知校园。<br>一句话就能帮你<b>推荐美食、匹配失物、找活动搭子、规划路线</b>——支持一句话多件事，随便问。";
+ chips([
+  "中午想吃点辣的，预算15元",
+  "我丢了一张黑色校园卡，昨晚可能在风雨操场丢的",
+  "捡到一把黑色雨伞，在公教楼B座三楼",
+  "周末有什么好玩的活动吗",
+  "从图书馆怎么去五餐？",
+  "我是新生，学校有什么好玩的地方？",
+  "我馋辣的了但钱包瘪了，帮我安排下今天中午"
+ ]);
+}
+function resetAll(){
+ initState();history=[];mode=MODEL?"cloud":mode;
+ $("#chatlog").innerHTML="";greet();renderWall();
+ if(MODEL)setBadge("cloud",MODEL.name||MODEL.id);
+}
+(async()=>{
+ initState();renderWall();greet();
+ try{
+  await initCloud();
+  mode="cloud";setBadge("cloud",MODEL.name||MODEL.id);
+  addSys("已连接云端大模型（"+(MODEL.name||MODEL.id)+"）· Function Calling 已就绪");
+ }catch(e){
+  console.warn("cloud init failed:",e);
+  mode="local";setBadge("local");
+  addSys("未能连接云端大模型（本地预览或网络受限时常见），已启用本地降级引擎。通过正式在线链接访问可体验完整 AI 对话。");
+ }
+})();
+
+/* hero 打字动画 */
+(function(){
+ const qs=["中午想吃点辣的，预算15元","我丢了一张黑色校园卡，昨晚在风雨操场","周末有什么好玩的活动吗","同学来参观了，帮我规划一条游览路线"];
+ const el=document.getElementById("mockq");let qi=0,ci=0,del=false;
+ function tick(){
+  const q=qs[qi];
+  if(!del){ci++;if(ci>q.length){del=true;el.innerHTML=esc(q)+'<span class="cursor"></span>';setTimeout(tick,1500);return;}}
+  else{ci--;if(ci<=0){del=false;qi=(qi+1)%qs.length;ci=0;}}
+  el.innerHTML=esc(q.slice(0,Math.max(ci,0)))+'<span class="cursor"></span>';
+  setTimeout(tick,del?35:85);
+ }
+ tick();
+})();
+
+/* 滚动进场 */
+(function(){
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target);}}),{threshold:.02});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ setTimeout(()=>document.querySelectorAll(".reveal:not(.on)").forEach(el=>el.classList.add("on")),1800);
+})();
+</script>
+</body>
+</html>
